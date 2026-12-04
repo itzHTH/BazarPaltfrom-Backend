@@ -21,7 +21,7 @@ public class IdentityVerificationConfiguration : IEntityTypeConfiguration<Identi
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(v => v.ReviewedByAdmin)
-            .WithMany() // There is no navProp
+            .WithMany(u => u.ReviewedVerifications) // There is no navProp
             .HasForeignKey(v => v.ReviewedByAdminId)
             .OnDelete(DeleteBehavior.Restrict);
     }

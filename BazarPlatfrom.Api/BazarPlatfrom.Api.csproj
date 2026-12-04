@@ -18,4 +18,9 @@
         </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\BazarPlatform.Application\BazarPlatform.Application.csproj" />
+      <ProjectReference Include="..\BazarPlatform.Infrastructure\BazarPlatform.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>
