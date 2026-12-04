@@ -155,6 +155,10 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FirstName");
+
+                    b.HasIndex("LastName");
+
                     b.HasIndex("SpecialtyId");
 
                     b.ToTable("Authors");
@@ -217,9 +221,13 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasIndex("PublisherId");
 
+                    b.HasIndex("Title");
+
                     b.ToTable("Books", t =>
                         {
-                            t.HasCheckConstraint("CK_Books_ISBN_NoHyphens", "\"ISBN\" IS NULL OR (\"ISBN\" NOT LIKE '%-%' AND \"ISBN\" NOT LIKE '% %')");
+                            t.HasCheckConstraint("CK_Books_ISBN_NoHyphens", " \"ISBN\" IS NULL OR (\"ISBN\" NOT LIKE '%-%' AND \"ISBN\" NOT LIKE '% %') ");
+
+                            t.HasCheckConstraint("CK_Books_Price_Positive", " \"Price\" >= 0 ");
                         });
                 });
 
@@ -292,6 +300,10 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CopyNumber");
+
+                    b.HasIndex("Status");
+
                     b.HasIndex("BookId", "CopyNumber")
                         .IsUnique();
 
@@ -350,11 +362,24 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BookCopyId");
+                    b.HasIndex("BookCopyId")
+                        .IsUnique()
+                        .HasFilter(" \"ReturnedAt\" IS NULL ");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Borrowings");
+                    b.HasIndex("Status", "DueDate", "ReturnedAt");
+
+                    b.ToTable("Borrowings", t =>
+                        {
+                            t.HasCheckConstraint("CK_Borrowings_DueDate_Valid", " \"DueDate\" > \"BorrowedAt\" ");
+
+                            t.HasCheckConstraint("CK_Borrowings_Positive_ServiceAmount_Valid", " \"ServiceAmount\" >= 0 ");
+
+                            t.HasCheckConstraint("CK_Borrowings_ReturnDate_Valid", " \"ReturnedAt\" IS NULL OR \"ReturnedAt\" >= \"BorrowedAt\" ");
+
+                            t.HasCheckConstraint("CK_Borrowings_Status_ReturnDate_Sync", " (\"Status\" = 'Returned' AND \"ReturnedAt\" IS NOT NULL) OR (\"Status\" <> 'Returned' AND \"ReturnedAt\" IS NULL) ");
+                        });
                 });
 
             modelBuilder.Entity("BazarPlatform.Core.Entities.Category", b =>
@@ -378,6 +403,9 @@ namespace BazarPlatform.Infrastructure.Migrations
                         .HasColumnType("character varying(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Title")
+                        .IsUnique();
 
                     b.ToTable("Categories");
                 });
@@ -431,7 +459,12 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasIndex("ProcessedByAdminId");
 
-                    b.ToTable("Fees");
+                    b.HasIndex("Status");
+
+                    b.ToTable("Fees", t =>
+                        {
+                            t.HasCheckConstraint("CK_Fees_Amount_Positive", " \"FeeAmount\" > 0 ");
+                        });
                 });
 
             modelBuilder.Entity("BazarPlatform.Core.Entities.IdentityVerification", b =>
@@ -485,6 +518,8 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasIndex("ReviewedByAdminId");
 
+                    b.HasIndex("Status");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("IdentityVerifications");
@@ -515,6 +550,8 @@ namespace BazarPlatform.Infrastructure.Migrations
                         .HasColumnType("character varying(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name");
 
                     b.ToTable("Publishers");
                 });
@@ -568,7 +605,12 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasIndex("ProcessedByAdminId");
 
-                    b.ToTable("SecurityDeposits");
+                    b.HasIndex("Status");
+
+                    b.ToTable("SecurityDeposits", t =>
+                        {
+                            t.HasCheckConstraint("CK_SecurityDeposits_Amount_Positive", " \"ForfeitedAmount\" >= 0 ");
+                        });
                 });
 
             modelBuilder.Entity("BazarPlatform.Core.Entities.Specialty", b =>
@@ -592,6 +634,9 @@ namespace BazarPlatform.Infrastructure.Migrations
                         .HasColumnType("character varying(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Specialties");
                 });

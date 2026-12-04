@@ -12,7 +12,13 @@ public class FeeConfiguration : IEntityTypeConfiguration<Fee>
         builder.Property(f => f.FeeAmount).HasPrecision(18, 2).IsRequired();
         builder.Property(f => f.FeeType).HasConversion<string>().HasMaxLength(50).IsRequired();
         builder.Property(f => f.Status).HasConversion<string>().HasMaxLength(50).IsRequired().HasDefaultValue(FeeStatus.Unpaid);
-
+        
+        builder.HasIndex(f => f.Status);
+        
+        builder.ToTable(table =>
+        {
+            table.HasCheckConstraint("CK_Fees_Amount_Positive", """ "FeeAmount" > 0 """);
+        });
         builder.HasOne(f => f.Borrowing)
             .WithMany(b => b.Fees)
             .HasForeignKey(f => f.BorrowId)

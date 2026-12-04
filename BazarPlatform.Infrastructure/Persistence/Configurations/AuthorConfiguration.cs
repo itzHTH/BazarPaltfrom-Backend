@@ -11,6 +11,9 @@ public class AuthorConfiguration : IEntityTypeConfiguration<Author>
         builder.Property(a => a.FirstName).HasMaxLength(255).IsRequired();
         builder.Property(a => a.LastName).HasMaxLength(255).IsRequired();
         
+  
+        builder.HasIndex(a => a.FirstName);
+        builder.HasIndex(a => a.LastName);
         builder.HasOne(a => a.Specialty).WithMany(a => a.Authors).HasForeignKey(a => a.SpecialtyId).OnDelete(DeleteBehavior.Restrict);
      
     }

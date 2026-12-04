@@ -14,6 +14,7 @@ public class IdentityVerificationConfiguration : IEntityTypeConfiguration<Identi
         builder.Property(v => v.IdFrontImgUrl).HasMaxLength(500).IsRequired();
         builder.Property(v => v.IdBackImgUrl).HasMaxLength(500).IsRequired();
 
+        builder.HasIndex(v => v.Status);
      
         builder.HasOne(v => v.User)
             .WithMany(u => u.Verifications)  // Store The user verifications in The 'Verifications' navProp

@@ -15,10 +15,16 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(b => b.Price).HasPrecision(18, 2).IsRequired();
 
         builder.HasIndex(b => b.ISBN).IsUnique(); 
+        builder.HasIndex(b => b.Title);
+        
         builder.ToTable(t => t.HasCheckConstraint(
             "CK_Books_ISBN_NoHyphens", 
-            "\"ISBN\" IS NULL OR (\"ISBN\" NOT LIKE '%-%' AND \"ISBN\" NOT LIKE '% %')"
+            """ "ISBN" IS NULL OR ("ISBN" NOT LIKE '%-%' AND "ISBN" NOT LIKE '% %') """
         ));
+        builder.ToTable(table =>
+        {
+            table.HasCheckConstraint("CK_Books_Price_Positive", """ "Price" >= 0 """);
+        });
         
         builder.HasOne(b => b.Category).WithMany(c => c.Books).HasForeignKey(b => b.CategoryId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(b => b.Publisher).WithMany(p => p.Books).HasForeignKey(b => b.PublisherId).OnDelete(DeleteBehavior.Restrict);

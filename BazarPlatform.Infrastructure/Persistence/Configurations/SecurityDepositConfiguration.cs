@@ -13,6 +13,15 @@ public class SecurityDepositConfiguration : IEntityTypeConfiguration<SecurityDep
         builder.Property(sd => sd.ForfeitedAmount).HasPrecision(18, 2).IsRequired();
         builder.Property(sd => sd.Status).HasConversion<string>().HasMaxLength(50).IsRequired().HasDefaultValue(SecurityDepositStatus.Held);
         
+        builder.HasIndex(sd => sd.Status);
+        
+        builder.ToTable(table =>
+        {
+            table.HasCheckConstraint("CK_SecurityDeposits_Amount_Positive", """ "HeldAmountAmount" >= 0 """);
+            table.HasCheckConstraint("CK_SecurityDeposits_Amount_Positive", """ "ForfeitedAmount" >= 0 """);
+            
+        });
+        
         builder.HasOne(sd => sd.Borrowing)
             .WithOne(b => b.SecurityDeposit)
             .HasForeignKey<SecurityDeposit>(sd => sd.BorrowId)
