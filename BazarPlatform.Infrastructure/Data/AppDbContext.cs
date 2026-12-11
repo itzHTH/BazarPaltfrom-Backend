@@ -1,12 +1,14 @@
+using BazarPlatform.Application.Interfaces.Common;
 using BazarPlatform.Core.Entities;
+using BazarPlatform.Core.Entities.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace BazarPlatform.Infrastructure.Persistence;
+namespace BazarPlatform.Infrastructure.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options)
-    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options)
+    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options) , IAppDbContext
 {
     public DbSet<Book> Books => Set<Book>();
     public DbSet<BookCopy> BookCopies => Set<BookCopy>();
@@ -19,6 +21,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Borrowing> Borrowings => Set<Borrowing>();
     public DbSet<SecurityDeposit> SecurityDeposits => Set<SecurityDeposit>();
     public DbSet<Fee> Fees => Set<Fee>();
+    public DbSet<RefreshToken> RefreshTokens  =>  Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

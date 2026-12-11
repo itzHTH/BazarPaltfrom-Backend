@@ -16,8 +16,4 @@
       <ProjectReference Include="..\BazarPlatform.Core\BazarPlatform.Core.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Persistence\Repositories\" />
-    </ItemGroup>
-
 </Project>

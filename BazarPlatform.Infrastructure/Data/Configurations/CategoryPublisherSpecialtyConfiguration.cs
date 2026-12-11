@@ -2,7 +2,7 @@ using BazarPlatform.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BazarPlatform.Infrastructure.Persistence.Configurations;
+namespace BazarPlatform.Infrastructure.Data.Configurations;
 
 public class LookupTablesConfiguration : 
     IEntityTypeConfiguration<Category>, 
