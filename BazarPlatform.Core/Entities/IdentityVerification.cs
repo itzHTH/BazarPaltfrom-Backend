@@ -3,7 +3,7 @@ using BazarPlatform.Core.Enums;
 
 namespace BazarPlatform.Core.Entities;
 
-public class IdentityVerification : BaseEntity
+public class IdentityVerification : BaseEntity<Guid>
 {
     public Guid UserId { get; set; }
     public ApplicationUser User { get; set; } = null!;

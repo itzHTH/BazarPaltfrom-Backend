@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace BazarPlatform.Infrastructure.Persistence.Repositories;
 
 public class GenericRepository<T>(AppDbContext context) : IGenericRepository<T>
-    where T : BaseEntity
+    where T : BaseEntity<Guid>
 {
     protected readonly AppDbContext DbContext = context;
     private readonly DbSet<T> _dbSet = context.Set<T>();

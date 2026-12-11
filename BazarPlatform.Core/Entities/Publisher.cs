@@ -2,7 +2,7 @@ using BazarPlatform.Core.Common;
 
 namespace BazarPlatform.Core.Entities;
 
-public class Publisher : BaseEntity
+public class Publisher : BaseEntity<Guid>
 {
     public string Name { get; set; }
     public string? ImgUrl { get; set; }

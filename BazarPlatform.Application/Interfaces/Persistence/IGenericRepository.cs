@@ -3,7 +3,7 @@ using BazarPlatform.Core.Common;
 
 namespace BazarPlatform.Application.Interfaces.Persistence;
 
-public interface IGenericRepository<T> where T : BaseEntity
+public interface IGenericRepository<T> where T : BaseEntity<Guid>
 {
     Task<T?> GetByIdAsync(Guid id,  CancellationToken cancellationToken = default);
     Task<IReadOnlyList<T?>> GetAllAsync(CancellationToken cancellationToken = default);

@@ -3,7 +3,7 @@ using BazarPlatform.Core.Enums;
 
 namespace BazarPlatform.Core.Entities;
 
-public class BookCopy : BaseEntity
+public class BookCopy : BaseEntity<Guid>
 {
     public Guid BookId { get; set; }
     public Book Book { get; set; } = null!;

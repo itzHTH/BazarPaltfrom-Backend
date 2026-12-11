@@ -3,7 +3,7 @@ using BazarPlatform.Core.Enums;
 
 namespace BazarPlatform.Core.Entities;
 
-public class Fee : BaseEntity
+public class Fee : BaseEntity<Guid>
 {
     public Guid BorrowId { get; set; }
     public Borrowing Borrowing { get; set; } = null!;

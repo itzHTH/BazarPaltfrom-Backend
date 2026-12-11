@@ -2,7 +2,7 @@ using BazarPlatform.Core.Common;
 
 namespace BazarPlatform.Core.Entities;
 
-public class Category : BaseEntity
+public class Category : BaseEntity<Guid>
 {
     
     public string Title { get; set; }

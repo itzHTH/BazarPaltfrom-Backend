@@ -2,7 +2,7 @@ using BazarPlatform.Core.Common;
 
 namespace BazarPlatform.Core.Entities;
 
-public class Author : BaseEntity
+public class Author : BaseEntity<Guid>
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;

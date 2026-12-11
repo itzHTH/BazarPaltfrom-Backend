@@ -1,8 +1,8 @@
 namespace BazarPlatform.Core.Common;
 
-public abstract class BaseEntity
+public abstract class BaseEntity<TId> : IEntity<TId>
 {
-    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public TId Id { get; set; } = default!;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public bool IsDeleted { get; set; } = false;
     public DateTime? DeletedAt { get; set; }

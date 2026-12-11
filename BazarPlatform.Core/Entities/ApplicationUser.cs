@@ -1,3 +1,4 @@
+using BazarPlatform.Core.Entities.Auth;
 using BazarPlatform.Core.Enums;
 using Microsoft.AspNetCore.Identity;
 
@@ -19,6 +20,8 @@ public class ApplicationUser : IdentityUser<Guid>
     // Navigation Properties
     public ICollection<IdentityVerification> Verifications { get; set; } = new List<IdentityVerification>();
     public ICollection<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
+    
+    public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
     
     // For Admin 
     public ICollection<IdentityVerification> ReviewedVerifications { get; set; } = new List<IdentityVerification>();
