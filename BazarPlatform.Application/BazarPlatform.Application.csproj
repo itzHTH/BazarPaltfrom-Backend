@@ -10,4 +10,8 @@
       <ProjectReference Include="..\BazarPlatform.Core\BazarPlatform.Core.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Interfaces\" />
+    </ItemGroup>
+
 </Project>
