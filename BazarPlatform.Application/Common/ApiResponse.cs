@@ -9,7 +9,7 @@ public class ApiResponse<T>
 
     public ApiResponse() { }
 
-    public static ApiResponse<T> Success(T? data, string message = "تمت العملية بنجاح")
+    public static ApiResponse<T> Success(T? data, string message = "The Operation was successful")
     {
         return new ApiResponse<T>
         {

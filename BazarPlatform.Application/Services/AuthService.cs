@@ -4,6 +4,7 @@ using BazarPlatform.Application.DTOs.Auth;
 using BazarPlatform.Application.Interfaces.Common;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities;
+using BazarPlatform.Core.Entities.Constants;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -42,11 +43,11 @@ public class AuthService(UserManager<ApplicationUser> userManager,RoleManager<Id
            return ApiResponse<AuthResponse>.Failure(result.Errors.First().Description);
        }
 
-       if (await _roleManager.RoleExistsAsync("Member"))
-         await _userManager.AddToRoleAsync(user, "Member");
+       if (await _roleManager.RoleExistsAsync(AspRoles.Member))
+         await _userManager.AddToRoleAsync(user, AspRoles.Member);
        
        var authResponse = await CreateTokensForUser(user);
-       return ApiResponse<AuthResponse>.Success(authResponse);
+       return ApiResponse<AuthResponse>.Success(authResponse, "Registration successfully");
     }
 
     public async Task<ApiResponse<AuthResponse>> LoginAsync(LoginRequest request,
@@ -58,7 +59,7 @@ public class AuthService(UserManager<ApplicationUser> userManager,RoleManager<Id
             return ApiResponse<AuthResponse>.Failure("Email Or Password Is Wrong");
         }
         var authResponse =  await CreateTokensForUser(user);
-        return ApiResponse<AuthResponse>.Success(authResponse);
+        return ApiResponse<AuthResponse>.Success(authResponse, "Login successfully");
     }
 
     public async Task<ApiResponse<AuthResponse>> RefreshTokenAsync(RefreshTokenRequest refreshToken, CancellationToken cancellationToken = default)

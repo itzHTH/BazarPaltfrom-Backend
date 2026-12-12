@@ -5,7 +5,7 @@ namespace BazarPlatform.Core.Entities;
 public class Category : BaseEntity<Guid>
 {
     
-    public string Title { get; set; }
+    public string Title { get; set; } =  String.Empty;
 
     public ICollection<Book> Books { get; set; } = new List<Book>();
 
