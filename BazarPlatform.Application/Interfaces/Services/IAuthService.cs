@@ -7,6 +7,6 @@ public interface IAuthService
 {
     Task<ApiResponse<AuthResponse>> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken = default);
     Task<ApiResponse<AuthResponse>> LoginAsync(LoginRequest request,  CancellationToken cancellationToken = default);
-    Task<ApiResponse<AuthResponse>> RefreshTokenAsync(string refreshToken,  CancellationToken cancellationToken = default);
-    Task<ApiResponse<bool>> RevokeTokenAsync(string refreshToken,   CancellationToken cancellationToken = default);
+    Task<ApiResponse<AuthResponse>> RefreshTokenAsync(RefreshTokenRequest refreshToken,  CancellationToken cancellationToken = default);
+    Task<ApiResponse<bool>> RevokeTokenAsync(LogoutRequest refreshToken,   CancellationToken cancellationToken = default);
 }

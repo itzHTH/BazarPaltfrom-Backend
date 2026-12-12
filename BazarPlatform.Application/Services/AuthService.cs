@@ -61,9 +61,9 @@ public class AuthService(UserManager<ApplicationUser> userManager,RoleManager<Id
         return ApiResponse<AuthResponse>.Success(authResponse);
     }
 
-    public async Task<ApiResponse<AuthResponse>> RefreshTokenAsync(string refreshToken, CancellationToken cancellationToken = default)
+    public async Task<ApiResponse<AuthResponse>> RefreshTokenAsync(RefreshTokenRequest refreshToken, CancellationToken cancellationToken = default)
     {
-       var token = await _appDbContext.RefreshTokens.Include(x => x.User).FirstOrDefaultAsync(x => x.Token == refreshToken, cancellationToken: cancellationToken);
+       var token = await _appDbContext.RefreshTokens.Include(x => x.User).FirstOrDefaultAsync(x => x.Token == refreshToken.RefreshToken, cancellationToken: cancellationToken);
 
        if (token == null)
        {
@@ -96,9 +96,9 @@ public class AuthService(UserManager<ApplicationUser> userManager,RoleManager<Id
        }
     }
 
-    public async Task<ApiResponse<bool>> RevokeTokenAsync(string refreshToken, CancellationToken cancellationToken = default)
+    public async Task<ApiResponse<bool>> RevokeTokenAsync(LogoutRequest refreshToken, CancellationToken cancellationToken = default)
     {
-        var token = await _appDbContext.RefreshTokens.Include(x => x.User).FirstOrDefaultAsync(x => x.Token == refreshToken, cancellationToken: cancellationToken);
+        var token = await _appDbContext.RefreshTokens.Include(x => x.User).FirstOrDefaultAsync(x => x.Token == refreshToken.RefreshToken, cancellationToken: cancellationToken);
 
         if (token == null)
         {
