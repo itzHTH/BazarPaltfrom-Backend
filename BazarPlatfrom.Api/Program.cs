@@ -2,6 +2,7 @@ using BazarPlatform.Application.Extensions;
 using BazarPlatform.Core.Entities;
 using BazarPlatform.Infrastructure.Data.Seeders;
 using BazarPlatform.Infrastructure.Extensions;
+using BazarPlatfrom.Api.Filters;
 using BazarPlatfrom.Api.Middlewares;
 using Microsoft.AspNetCore.Identity;
 using Scalar.AspNetCore;
@@ -11,7 +12,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddApplication(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ValidationFilter>();
+}).ConfigureApiBehaviorOptions(options =>
+{
+    options.SuppressModelStateInvalidFilter = true;
+});
 builder.Services.AddOpenApi();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
