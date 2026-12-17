@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using BazarPlatform.Application.Extensions;
 using BazarPlatform.Application.Interfaces.Common;
 using BazarPlatform.Core.Entities;
@@ -21,8 +22,14 @@ builder.Services.AddControllers(options =>
 }).ConfigureApiBehaviorOptions(options =>
 {
     options.SuppressModelStateInvalidFilter = true;
+}).AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
-builder.Services.AddOpenApi();
+
+builder.Services.AddOpenApi(
+    options => options.AddDocumentTransformer<OpenApiExtension>()
+    );
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddCustomRateLimit();
@@ -52,7 +59,7 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapScalarApiReference(options => options.Title = "BazarPlatfrom Api");
 }
 
 app.UseExceptionHandler();

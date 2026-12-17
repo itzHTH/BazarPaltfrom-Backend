@@ -17,6 +17,7 @@ public static class ApplicationServiceCollectionExtensions
         services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
         services.AddSingleton<IJwtProvider, JwtProvider>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IIdentityVerificationService, IdentityVerificationService>();
         
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
