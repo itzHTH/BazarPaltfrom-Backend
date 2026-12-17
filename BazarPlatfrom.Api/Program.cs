@@ -1,10 +1,12 @@
 using BazarPlatform.Application.Extensions;
+using BazarPlatform.Application.Interfaces.Common;
 using BazarPlatform.Core.Entities;
 using BazarPlatform.Infrastructure.Data.Seeders;
 using BazarPlatform.Infrastructure.Extensions;
 using BazarPlatfrom.Api.Extensions;
 using BazarPlatfrom.Api.Filters;
 using BazarPlatfrom.Api.Middlewares;
+using BazarPlatfrom.Api.Services;
 using Microsoft.AspNetCore.Identity;
 using Scalar.AspNetCore;
 
@@ -24,6 +26,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddCustomRateLimit();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 var app = builder.Build();
 
