@@ -2,7 +2,6 @@ using System.Text;
 using BazarPlatform.Application.Interfaces.Common;
 using BazarPlatform.Core.Entities;
 using BazarPlatform.Infrastructure.Data;
-using BazarPlatform.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -10,11 +9,11 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 
-namespace BazarPlatform.Infrastructure;
+namespace BazarPlatform.Infrastructure.Extensions;
 
-public static class DependencyInjection
+public static class InfrastructureServiceCollectionExtensions
 {
-
+    
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<AppDbContext>(options => options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
@@ -55,5 +54,4 @@ public static class DependencyInjection
         });
         return services;
     }
-    
 }

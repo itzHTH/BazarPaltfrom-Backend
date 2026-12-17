@@ -1,7 +1,7 @@
-using BazarPlatform.Application;
+using BazarPlatform.Application.Extensions;
 using BazarPlatform.Core.Entities;
-using BazarPlatform.Infrastructure;
 using BazarPlatform.Infrastructure.Data.Seeders;
+using BazarPlatform.Infrastructure.Extensions;
 using BazarPlatfrom.Api.Middlewares;
 using Microsoft.AspNetCore.Identity;
 using Scalar.AspNetCore;
