@@ -18,6 +18,9 @@ public static class ApplicationServiceCollectionExtensions
         services.AddSingleton<IJwtProvider, JwtProvider>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IIdentityVerificationService, IdentityVerificationService>();
+        services.AddScoped<ICategoryService, CategoryService>();
+        services.AddScoped<IPublisherService, PublisherService>();
+        services.AddScoped<ISpecialtyService, SpecialtyService>();
         
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 

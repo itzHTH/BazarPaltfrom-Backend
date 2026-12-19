@@ -13,7 +13,7 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
         logger.LogError(exception, "Unhandled exception occurred: {Message}", exception.Message);
 
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        var response = ApiResponse<object>.Failure("حدث خطأ غير متوقع في السيرفر، يرجى المحاولة لاحقاً.");
+        var response = ApiResponse<object>.Failure("Internal Server Error, please Try again later");
 
         await httpContext.Response.WriteAsJsonAsync(response, cancellationToken);
         return true;

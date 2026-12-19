@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.Json.Serialization;
 using BazarPlatform.Application.Extensions;
 using BazarPlatform.Application.Interfaces.Common;
@@ -8,6 +9,7 @@ using BazarPlatfrom.Api.Extensions;
 using BazarPlatfrom.Api.Filters;
 using BazarPlatfrom.Api.Middlewares;
 using BazarPlatfrom.Api.Services;
+using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Scalar.AspNetCore;
 
@@ -36,6 +38,7 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddCustomRateLimit();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 var app = builder.Build();
@@ -53,7 +56,7 @@ using (var scope = app.Services.CreateScope())
     catch (Exception e)
     {
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-        logger.LogError(e, "حدث خطأ أثناء بذر بيانات مدير النظام.");
+        logger.LogError(e, "error while seeding admin account");
     }
 }
 
@@ -63,6 +66,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference(options => options.Title = "BazarPlatfrom Api");
 }
+
+app.UseStaticFiles();
 
 app.UseExceptionHandler();
 
