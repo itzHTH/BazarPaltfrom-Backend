@@ -7,17 +7,19 @@ using BazarPlatform.Application.Interfaces.Infrastructure;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities;
 using BazarPlatform.Core.Enums;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace BazarPlatform.Application.Services;
 
-public class IdentityVerificationService(ICurrentUser currentUser, IFileService fileService, IAppDbContext appDbContext, ILogger<IdentityVerificationService> logger)
+public class IdentityVerificationService(ICurrentUser currentUser, IFileService fileService, IAppDbContext appDbContext, ILogger<IdentityVerificationService> logger, UserManager<ApplicationUser> userManager)
     : IIdentityVerificationService
 {
     
     private readonly ICurrentUser _currentUser = currentUser;
     private readonly IFileService _fileService = fileService;
+    private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IAppDbContext _appDbContext = appDbContext;
     private readonly ILogger<IdentityVerificationService> _logger = logger;
 
@@ -107,32 +109,72 @@ public class IdentityVerificationService(ICurrentUser currentUser, IFileService 
     public async Task<ApiResponse<bool>> UpdateUserVerificationStatusByAdmin(UpdateUserVerifyRequest updateUserVerifyRequest,
         CancellationToken cancellationToken = default)
     {
-       var verification = await _appDbContext.IdentityVerifications.FirstOrDefaultAsync(x => x.Id == updateUserVerifyRequest.VerificationId,  cancellationToken);
+      // 1. Validate requested status
+    if (updateUserVerifyRequest.VerificationStatus != VerificationStatus.Approved &&
+        updateUserVerifyRequest.VerificationStatus != VerificationStatus.Rejected)
+    {
+        return ApiResponse<bool>.Failure(
+            "Only Approved or Rejected statuses are allowed.");
+    }
 
-       if (verification is null)
-       {
-           return ApiResponse<bool>.Failure("The Verification is Not Found");
-       }
-       
-       if (updateUserVerifyRequest.VerificationStatus == VerificationStatus.Rejected
-           && string.IsNullOrWhiteSpace(updateUserVerifyRequest.RejectionReason))
-       {
-           return ApiResponse<bool>.Failure("Rejection reason is required.");
-       }
+    // 2. Find verification request
+    var verification = await _appDbContext.IdentityVerifications
+        .FirstOrDefaultAsync(
+            x => x.Id == updateUserVerifyRequest.VerificationId,
+            cancellationToken);
 
-       verification.Status = updateUserVerifyRequest.VerificationStatus;
-       
-       verification.RejectionReason = updateUserVerifyRequest.VerificationStatus == VerificationStatus.Rejected
-           ? updateUserVerifyRequest.RejectionReason
-           : null;
-       
-       verification.ReviewedAt = DateTime.UtcNow;
-       verification.ReviewedByAdminId = _currentUser.UserId;
-       
-      int res =  await _appDbContext.SaveChangesAsync(cancellationToken);
+    if (verification is null)
+    {
+        return ApiResponse<bool>.Failure(
+            "The Verification is Not Found");
+    }
 
-      return res > 0 ? ApiResponse<bool>.Success(true) : ApiResponse<bool>.Failure("The Verification has not been updated.");
+    // 3. Only pending requests can be reviewed
+    if (verification.Status != VerificationStatus.Pending)
+    {
+        return ApiResponse<bool>.Failure(
+            "Only pending verification requests can be reviewed.");
+    }
 
+    // 4. Validate rejection reason
+    if (updateUserVerifyRequest.VerificationStatus == VerificationStatus.Rejected &&
+        string.IsNullOrWhiteSpace(updateUserVerifyRequest.RejectionReason))
+    {
+        return ApiResponse<bool>.Failure(
+            "Rejection reason is required.");
+    }
+
+    // 5. Find the user
+    var user = await _userManager.FindByIdAsync(verification.UserId.ToString());
+
+    if (user is null)
+    {
+        return ApiResponse<bool>.Failure(
+            "The User is Not Found");
+    }
+
+    // 6. Update verification request
+    verification.Status = updateUserVerifyRequest.VerificationStatus;
+
+    verification.RejectionReason =
+        updateUserVerifyRequest.VerificationStatus == VerificationStatus.Rejected
+            ? updateUserVerifyRequest.RejectionReason!.Trim()
+            : null;
+
+    verification.ReviewedAt = DateTime.UtcNow;
+    verification.ReviewedByAdminId = _currentUser.UserId;
+
+    // 7. Update user verification state
+    user.IsVerified =
+        updateUserVerifyRequest.VerificationStatus == VerificationStatus.Approved;
+
+    // 8. Save Both changes (user & verifications)
+    var result = await _appDbContext.SaveChangesAsync(cancellationToken);
+
+    return result > 0
+        ? ApiResponse<bool>.Success(true)
+        : ApiResponse<bool>.Failure(
+            "The Verification has not been updated.");
     }
 
     public async Task<ApiResponse<List<IdentityVerificationDto>>> GetAllUserVerifications(CancellationToken cancellationToken = default)

@@ -30,6 +30,8 @@ builder.Services.AddControllers(options =>
 builder.Services.AddOpenApi(
     options => options.AddDocumentTransformer<OpenApiExtension>()
     );
+builder.Services.AddAppAuthorization();
+builder.Services.AddAuthorizationResponses();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddCustomRateLimit();
