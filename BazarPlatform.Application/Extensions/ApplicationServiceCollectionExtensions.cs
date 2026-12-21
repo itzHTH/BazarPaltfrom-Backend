@@ -21,6 +21,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IPublisherService, PublisherService>();
         services.AddScoped<ISpecialtyService, SpecialtyService>();
+        services.AddScoped<IAuthorService, AuthorService>();
         
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 

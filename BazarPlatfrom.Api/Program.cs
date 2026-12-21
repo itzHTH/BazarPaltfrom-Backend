@@ -7,6 +7,7 @@ using BazarPlatform.Infrastructure.Data.Seeders;
 using BazarPlatform.Infrastructure.Extensions;
 using BazarPlatfrom.Api.Extensions;
 using BazarPlatfrom.Api.Filters;
+using BazarPlatfrom.Api.Json;
 using BazarPlatfrom.Api.Middlewares;
 using BazarPlatfrom.Api.Services;
 using FluentValidation;
@@ -27,11 +28,16 @@ builder.Services.AddControllers(options =>
 }).AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    options.JsonSerializerOptions.Converters.Add(
+        new OptionalJsonConverterFactory());
 });
 
 builder.Services.AddOpenApi(
-    options => options.AddDocumentTransformer<OpenApiExtension>()
-    );
+    options =>
+    {
+        options.AddDocumentTransformer<OpenApiExtension>();
+        options.AddSchemaTransformer<OptionalOpenApiSchemaTransformer>();
+    });
 builder.Services.AddAppAuthorization();
 builder.Services.AddAuthorizationResponses();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
