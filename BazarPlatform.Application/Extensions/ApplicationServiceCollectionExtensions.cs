@@ -22,6 +22,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddScoped<IPublisherService, PublisherService>();
         services.AddScoped<ISpecialtyService, SpecialtyService>();
         services.AddScoped<IAuthorService, AuthorService>();
+        services.AddScoped<IBookService, BookService>();
         
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 

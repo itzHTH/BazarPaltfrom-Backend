@@ -8,7 +8,7 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
     public void Configure(EntityTypeBuilder<Book> builder)
     {
         builder.Property(b => b.Title).HasMaxLength(255).IsRequired();
-        builder.Property(b => b.Description).IsRequired();
+        builder.Property(b => b.Description);
         builder.Property(b => b.ISBN).HasMaxLength(13);
         builder.Property(b => b.CoverImgUrl).HasMaxLength(255);
         builder.Property(b => b.Price).HasPrecision(18, 2).IsRequired();
