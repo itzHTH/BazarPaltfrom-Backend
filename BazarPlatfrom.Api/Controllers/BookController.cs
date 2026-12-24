@@ -1,6 +1,7 @@
 using BazarPlatform.Application.DTOs.Book.Requests;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities.Constants;
+using BazarPlatfrom.Api.Authorization.Policies;
 using BazarPlatfrom.Api.DTOs;
 using BazarPlatfrom.Api.Mapping;
 using Microsoft.AspNetCore.Authorization;
@@ -15,7 +16,7 @@ public class BookController(IBookService bookService) : ControllerBase
     private readonly IBookService _bookService = bookService;
   
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllBooks([FromQuery] GetAllBooksWithFiltersRequest request, CancellationToken cancellationToken)
@@ -26,7 +27,7 @@ public class BookController(IBookService bookService) : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetBook(Guid id, CancellationToken cancellationToken)
@@ -49,7 +50,7 @@ public class BookController(IBookService bookService) : ControllerBase
     }
     
     [HttpGet("{id:guid}/copies")]
-    [Authorize(Roles =  $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllBookCopies(Guid id, CancellationToken cancellationToken)
@@ -60,7 +61,7 @@ public class BookController(IBookService bookService) : ControllerBase
     }
 
     [HttpGet("copy/{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetBookCopy(Guid id, CancellationToken cancellationToken)

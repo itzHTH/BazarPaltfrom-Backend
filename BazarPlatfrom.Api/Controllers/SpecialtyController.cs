@@ -1,6 +1,7 @@
 using BazarPlatform.Application.DTOs.Specialty.Requests;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities.Constants;
+using BazarPlatfrom.Api.Authorization.Policies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,7 +16,7 @@ public class SpecialtyController(ISpecialtyService specialtyService) : Controlle
     private readonly ISpecialtyService _specialtyService = specialtyService;
     
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllSpecialties(CancellationToken cancellationToken)
@@ -26,7 +27,7 @@ public class SpecialtyController(ISpecialtyService specialtyService) : Controlle
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles = $"{AspRoles.Librarian}",Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetSpecialty(Guid id, CancellationToken cancellationToken)

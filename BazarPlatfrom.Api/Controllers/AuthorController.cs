@@ -1,6 +1,7 @@
 using BazarPlatform.Application.DTOs.Author.Requests;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities.Constants;
+using BazarPlatfrom.Api.Authorization.Policies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,7 @@ public class AuthorController(IAuthorService authorService) : ControllerBase
  private readonly IAuthorService _authorService = authorService;
  
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllCategories(CancellationToken cancellationToken)
@@ -27,7 +28,7 @@ public class AuthorController(IAuthorService authorService) : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAuthor(Guid id, CancellationToken cancellationToken)

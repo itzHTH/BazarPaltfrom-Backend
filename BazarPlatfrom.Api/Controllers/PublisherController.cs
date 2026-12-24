@@ -2,6 +2,7 @@ using BazarPlatform.Application.Common.Models;
 using BazarPlatform.Application.DTOs.Publisher.Requests;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities.Constants;
+using BazarPlatfrom.Api.Authorization.Policies;
 using BazarPlatfrom.Api.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,7 @@ public class PublisherController(IPublisherService publisherService) : Controlle
     private readonly IPublisherService _publisherService = publisherService;
     
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllPublishers( CancellationToken cancellationToken)
@@ -27,7 +28,7 @@ public class PublisherController(IPublisherService publisherService) : Controlle
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetPublisher(Guid id, CancellationToken cancellationToken)

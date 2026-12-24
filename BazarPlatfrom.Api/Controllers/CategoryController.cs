@@ -1,6 +1,7 @@
 using BazarPlatform.Application.DTOs.Category.Request;
 using BazarPlatform.Application.Interfaces.Services;
 using BazarPlatform.Core.Entities.Constants;
+using BazarPlatfrom.Api.Authorization.Policies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     private readonly ICategoryService _categoryService = categoryService;
 
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllCategories( CancellationToken cancellationToken)
@@ -27,7 +28,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}")]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetCategory(Guid id, CancellationToken cancellationToken)
