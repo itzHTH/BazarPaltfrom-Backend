@@ -16,7 +16,7 @@ public class SpecialtyController(ISpecialtyService specialtyService) : Controlle
     private readonly ISpecialtyService _specialtyService = specialtyService;
     
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
+    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllSpecialties(CancellationToken cancellationToken)
@@ -27,7 +27,7 @@ public class SpecialtyController(ISpecialtyService specialtyService) : Controlle
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian}",Policy = AuthorizationPolicies.VerifiedActiveMember)]
+    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetSpecialty(Guid id, CancellationToken cancellationToken)

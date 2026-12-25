@@ -22,6 +22,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<SecurityDeposit> SecurityDeposits => Set<SecurityDeposit>();
     public DbSet<Fee> Fees => Set<Fee>();
     public DbSet<RefreshToken> RefreshTokens  =>  Set<RefreshToken>();
+    public async Task<IAppTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        var transaction = await Database.BeginTransactionAsync(
+            cancellationToken);
+
+        return new EfAppTransaction(transaction);
+    }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

@@ -11,11 +11,7 @@ public class CreateBookRequestValidator
         RuleFor(x => x.Title)
             .NotEmpty()
             .WithMessage("Title is required.");
-
-        RuleFor(x => x.Description)
-            .NotNull()
-            .WithMessage("Description cannot be null.");
-
+        
         RuleFor(x => x.Price)
             .Cascade(CascadeMode.Stop)
             .NotEmpty()

@@ -17,7 +17,7 @@ public class AuthorController(IAuthorService authorService) : ControllerBase
  private readonly IAuthorService _authorService = authorService;
  
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
+    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllCategories(CancellationToken cancellationToken)
@@ -28,7 +28,7 @@ public class AuthorController(IAuthorService authorService) : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
+    [Authorize(Roles = $"{AspRoles.Librarian},{AspRoles.Member}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAuthor(Guid id, CancellationToken cancellationToken)
