@@ -17,7 +17,7 @@ public class PublisherController(IPublisherService publisherService) : Controlle
     private readonly IPublisherService _publisherService = publisherService;
     
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllPublishers( CancellationToken cancellationToken)
@@ -28,7 +28,7 @@ public class PublisherController(IPublisherService publisherService) : Controlle
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetPublisher(Guid id, CancellationToken cancellationToken)

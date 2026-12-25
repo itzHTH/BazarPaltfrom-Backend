@@ -17,7 +17,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     private readonly ICategoryService _categoryService = categoryService;
 
     [HttpGet]
-    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
+    [Authorize(Roles =  $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAllCategories( CancellationToken cancellationToken)
@@ -28,7 +28,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedMember)]
+    [Authorize(Roles = $"{AspRoles.Librarian}", Policy = AuthorizationPolicies.VerifiedActiveMember)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetCategory(Guid id, CancellationToken cancellationToken)

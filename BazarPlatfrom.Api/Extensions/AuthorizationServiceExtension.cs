@@ -15,7 +15,7 @@ public static class AuthorizationServiceExtension
         services.AddAuthorization(options =>
         {
             options.AddPolicy(
-                AuthorizationPolicies.VerifiedMember,
+                AuthorizationPolicies.VerifiedActiveMember,
                 policy =>
                 {
                     policy.RequireAuthenticatedUser();

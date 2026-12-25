@@ -1,4 +1,5 @@
 using BazarPlatform.Core.Entities;
+using BazarPlatform.Core.Enums;
 using BazarPlatfrom.Api.Authorization.Requirements;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -19,6 +20,9 @@ public class VerifiedMemberHandler(UserManager<ApplicationUser> userManager)
             return;
 
         if (!user.IsVerified) 
+            return;
+        
+        if (user.AccountStatus != AccountStatus.Active) 
             return;
         
         context.Succeed(requirement);
