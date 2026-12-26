@@ -30,7 +30,14 @@ public class BorrowingConfiguration : IEntityTypeConfiguration<Borrowing>
         // dont store same BookCopyId If it is not Returned Yet.
         builder.HasIndex(b => b.BookCopyId)
             .IsUnique()
-            .HasFilter(""" "ReturnedAt" IS NULL """);
+            .HasFilter("""
+                       "Status" IN (
+                           'Pending',
+                           'Preparing',
+                           'ReadyForPickup',
+                           'Borrowed'
+                       )
+                       """);
 
         builder.HasOne(b => b.User)
             .WithMany(u => u.Borrowings)

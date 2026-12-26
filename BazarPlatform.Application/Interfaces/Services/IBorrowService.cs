@@ -12,4 +12,9 @@ public interface IBorrowService
     
     // Librarian Services
     public Task<ApiResponse<bool>> RejectBorrow(Guid borrowId, RejectBorrowRequest request, CancellationToken cancellationToken = default);
+    public Task<ApiResponse<bool>> StartPreparing(Guid borrowId, CancellationToken cancellationToken = default);
+    public Task<ApiResponse<BorrowDto>> ReassignCopy(Guid borrowId,ReassignCopyRequest request, CancellationToken cancellationToken = default);
+    public Task<ApiResponse<bool>> MarkReadyForPickup(Guid borrowId, CancellationToken cancellationToken = default);
+    public Task<ApiResponse<bool>> MarkExpiredPickup(Guid borrowId, CancellationToken cancellationToken = default);
+
 }

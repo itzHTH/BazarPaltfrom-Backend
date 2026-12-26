@@ -411,7 +411,7 @@ namespace BazarPlatform.Infrastructure.Migrations
 
                     b.HasIndex("BookCopyId")
                         .IsUnique()
-                        .HasFilter(" \"ReturnedAt\" IS NULL ");
+                        .HasFilter("\"Status\" IN (\n    'Pending',\n    'Preparing',\n    'ReadyForPickup',\n    'Borrowed'\n)");
 
                     b.HasIndex("UserId");
 

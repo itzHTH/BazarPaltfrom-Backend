@@ -43,7 +43,45 @@ public class BorrowController(IBorrowService borrowService) : ControllerBase
         var res = await _borrowService.RejectBorrow(id, request, cancellationToken);
         return res.Succeeded ? Ok(res) : BadRequest(res);
     }
-
     
+    [HttpPost("{id:guid}/preparing")]
+    [Authorize(Roles = AspRoles.Librarian)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> StartPreparing(Guid id, CancellationToken cancellationToken)
+    {
+        var res = await _borrowService.StartPreparing(id, cancellationToken);
+        return res.Succeeded ? Ok(res) : BadRequest(res);
+    }
+
+    [HttpPost("{id:guid}/reassign-copy")]
+    [Authorize(Roles = AspRoles.Librarian)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ReassignCopy(Guid id, ReassignCopyRequest request, CancellationToken cancellationToken)
+    {
+        var res = await _borrowService.ReassignCopy(id, request, cancellationToken);
+        return res.Succeeded ? Ok(res) : BadRequest(res);
+    }
+    
+    [HttpPost("{id:guid}/ready-for-pickup")]
+    [Authorize(Roles = AspRoles.Librarian)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> MarkReadyForPickup(Guid id, CancellationToken cancellationToken)
+    {
+        var res = await _borrowService.MarkReadyForPickup(id, cancellationToken);
+        return res.Succeeded ? Ok(res) : BadRequest(res);
+    }
+    
+    [HttpPost("{id:guid}/expire")]
+    [Authorize(Roles = AspRoles.Librarian)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult>  MarkPickupExpired(Guid id, CancellationToken cancellationToken)
+    {
+        var res = await _borrowService.MarkExpiredPickup(id, cancellationToken);
+        return res.Succeeded ? Ok(res) : BadRequest(res);
+    }
     
 }
